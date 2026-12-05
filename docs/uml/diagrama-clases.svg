@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840" viewBox="0 0 1400 840">
+  <!-- Diagrama de clases UML del patrón Dependency Injection (duelo en el reino) -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .ley{font-size:12px;fill:#fff;opacity:.9;text-anchor:end}
+      .nom{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+      .est{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .m{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#1f2937}
+      .b{font-weight:700}
+      .etq{font-size:12.5px;font-weight:600;fill:#374151}
+      .ct{font-size:16px;font-weight:700;fill:#1f2937}
+      .cx{font-size:13px;fill:#4b5563}
+      .ico{font-size:30px;text-anchor:middle}
+    </style>
+    <marker id="realizacion" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L19,10 L1,19 Z" fill="#fff" stroke="#374151" stroke-width="1.6"/></marker>
+    <marker id="flecha" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#374151" stroke-width="2.2"/></marker>
+    <marker id="flechaVerde" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#0F766E" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".14"/></filter>
+  </defs>
+
+  <rect width="1400" height="840" fill="#F4FAF9"/>
+  <rect width="1400" height="84" fill="#0F766E"/>
+  <text x="36" y="44" class="h1">💉 Dependency Injection · Diagrama de clases</text>
+  <text x="38" y="70" class="h2">Caso de uso: resolver un duelo con tiradas de dado (el dado se inyecta por constructor)</text>
+  <text x="1370" y="34" class="ley">−  privado   +  público   subrayado = static</text>
+  <text x="1370" y="52" class="ley">┄▷ realización   ┄&gt; dependencia «create»/«usa»</text>
+  <text x="1370" y="70" class="ley">──&gt; asociación (campo)</text>
+
+  <!-- Consumidor -->
+  <g transform="translate(30 120)" filter="url(#sombra)">
+    <rect width="430" height="232" rx="10" fill="#fff" stroke="#0F766E" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H420 a10 10 0 0 1 10 10 V46 Z" fill="#0F766E"/>
+    <text x="215" y="19" class="est">«consumidor» ⚔️</text>
+    <text x="215" y="38" class="nom">ServicioDeCombate</text>
+    <text x="14" y="68" class="m b" style="fill:#115E59">− dado: Dado  ← solo la abstracción</text>
+    <text x="14" y="88" class="m" text-decoration="underline">+ CARAS_DEL_DADO: int = 20</text>
+    <text x="14" y="108" class="m" text-decoration="underline">+ MAXIMO_DE_RONDAS: int = 20</text>
+    <line x1="0" y1="120" x2="430" y2="120" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="6" y="128" width="418" height="24" rx="5" fill="#CCFBF1"/>
+    <text x="14" y="145" class="m b" style="fill:#115E59">+ ServicioDeCombate(dado: Dado)  💉</text>
+    <text x="14" y="172" class="m">+ atacar(atacante, defensor): ResultadoDeAtaque</text>
+    <text x="14" y="194" class="m">+ librarDuelo(primero, segundo): List&lt;…&gt;</text>
+    <text x="14" y="216" class="m">+ describirDado(): String</text>
+  </g>
+
+  <!-- Abstracción -->
+  <g transform="translate(540 120)" filter="url(#sombra)">
+    <rect width="320" height="110" rx="10" fill="#fff" stroke="#14B8A6" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H310 a10 10 0 0 1 10 10 V46 Z" fill="#14B8A6"/>
+    <text x="160" y="19" class="est">«interface» · Abstracción</text>
+    <text x="160" y="38" class="nom">Dado</text>
+    <text x="14" y="74" class="m b">+ lanzar(caras: int): int</text>
+    <text x="14" y="96" class="m b">+ describir(): String</text>
+  </g>
+
+  <!-- Inyector -->
+  <g transform="translate(950 120)" filter="url(#sombra)">
+    <rect width="420" height="190" rx="10" fill="#fff" stroke="#B45309" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H410 a10 10 0 0 1 10 10 V46 Z" fill="#B45309"/>
+    <text x="210" y="19" class="est">«inyector» · raíz de composición 🏗️</text>
+    <text x="210" y="38" class="nom">RaizDeComposicion</text>
+    <text x="14" y="68" class="m" text-decoration="underline">+ GUION_TUTORIAL: List&lt;Integer&gt;</text>
+    <line x1="0" y1="80" x2="420" y2="80" stroke="#B45309" stroke-width="1.5"/>
+    <text x="14" y="104" class="m" text-decoration="underline">+ crearCombateModoTutorial(): ServicioDeCombate</text>
+    <text x="14" y="128" class="m" text-decoration="underline">+ crearCombateModoNormal(semilla): ServicioDeCombate</text>
+    <text x="14" y="152" class="m" text-decoration="underline">+ crearCombate(modo, semilla): ServicioDeCombate</text>
+    <text x="14" y="176" class="cx" style="font-size:12px">Único lugar que conoce las clases concretas</text>
+  </g>
+
+  <!-- Implementación 1 -->
+  <g transform="translate(340 400)" filter="url(#sombra)">
+    <rect width="340" height="172" rx="10" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H330 a10 10 0 0 1 10 10 V46 Z" fill="#0D9488"/>
+    <text x="170" y="19" class="est">«implementación #1» · modo normal 🎲</text>
+    <text x="170" y="38" class="nom">DadoAleatorio</text>
+    <text x="14" y="68" class="m">− generador: Random</text>
+    <text x="14" y="88" class="m">− descripcion: String</text>
+    <line x1="0" y1="100" x2="340" y2="100" stroke="#0D9488" stroke-width="1.5"/>
+    <text x="14" y="120" class="m">+ DadoAleatorio() / (semilla: long)</text>
+    <text x="14" y="142" class="m">+ lanzar(caras: int): int</text>
+    <text x="14" y="162" class="m">+ describir(): String</text>
+  </g>
+
+  <!-- Implementación 2 -->
+  <g transform="translate(720 400)" filter="url(#sombra)">
+    <rect width="340" height="172" rx="10" fill="#fff" stroke="#0D9488" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H330 a10 10 0 0 1 10 10 V46 Z" fill="#0D9488"/>
+    <text x="170" y="19" class="est">«implementación #2» · modo tutorial 📜</text>
+    <text x="170" y="38" class="nom">DadoCargado</text>
+    <text x="14" y="68" class="m">− secuencia: List&lt;Integer&gt;</text>
+    <text x="14" y="88" class="m">− posicion: int</text>
+    <line x1="0" y1="100" x2="340" y2="100" stroke="#0D9488" stroke-width="1.5"/>
+    <text x="14" y="120" class="m">+ DadoCargado(secuencia)</text>
+    <text x="14" y="142" class="m">+ lanzar(caras: int): int</text>
+    <text x="14" y="162" class="m">+ describir(): String</text>
+  </g>
+
+  <!-- Entidad del juego -->
+  <g transform="translate(30 400)" filter="url(#sombra)">
+    <rect width="270" height="128" rx="10" fill="#fff" stroke="#6B7280" stroke-width="2"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H260 a10 10 0 0 1 10 10 V46 Z" fill="#6B7280"/>
+    <text x="135" y="19" class="est">«entidad» 🛡️</text>
+    <text x="135" y="38" class="nom">Combatiente</text>
+    <text x="12" y="70" class="m">− nombre, vida, defensa…</text>
+    <text x="12" y="94" class="m">+ recibirDanio(puntos): void</text>
+    <text x="12" y="116" class="m">+ estaVivo(): boolean</text>
+  </g>
+
+  <!-- Relaciones -->
+  <g fill="none" stroke="#374151" stroke-width="2">
+    <!-- asociación: el consumidor guarda la interfaz -->
+    <line x1="460" y1="188" x2="538" y2="188" marker-end="url(#flecha)"/>
+    <!-- realización: ambas implementaciones -->
+    <path d="M510 400 V330 H890 V400" stroke-dasharray="7 5"/>
+    <line x1="700" y1="330" x2="700" y2="232" stroke-dasharray="7 5" marker-end="url(#realizacion)"/>
+    <!-- el consumidor usa la entidad -->
+    <line x1="165" y1="352" x2="165" y2="398" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  </g>
+  <!-- el inyector crea las implementaciones y el consumidor -->
+  <g fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="7 5">
+    <path d="M1100 310 V486 H1062" marker-end="url(#flecha)"/>
+    <path d="M1180 310 V610 H510 V574" marker-end="url(#flecha)"/>
+    <path d="M1260 310 V660 H320 V354" marker-end="url(#flecha)"/>
+  </g>
+  <text x="498" y="180" class="etq" text-anchor="middle">dado 1</text>
+  <text x="712" y="290" class="etq">implements</text>
+  <text x="176" y="382" class="etq">«usa»</text>
+  <text x="1110" y="476" class="etq" style="fill:#92400E">«create»</text>
+  <text x="845" y="602" class="etq" text-anchor="middle" style="fill:#92400E">«create» DadoAleatorio(semilla)</text>
+  <text x="800" y="652" class="etq" text-anchor="middle" style="fill:#92400E">«create» new ServicioDeCombate(dado)  →  inyecta la dependencia 💉</text>
+
+  <!-- Tarjetas -->
+  <g transform="translate(30 700)">
+    <rect width="430" height="110" rx="14" fill="#fff" stroke="#99F6E4" stroke-width="2"/>
+    <circle cx="44" cy="54" r="28" fill="#CCFBF1"/><text x="44" y="65" class="ico">💉</text>
+    <text x="86" y="46" class="ct">Inyección por constructor</text>
+    <text x="86" y="68" class="cx">La dependencia llega desde fuera:</text>
+    <text x="86" y="86" class="cx">ServicioDeCombate(Dado dado).</text>
+  </g>
+  <g transform="translate(485 700)">
+    <rect width="430" height="110" rx="14" fill="#fff" stroke="#99F6E4" stroke-width="2"/>
+    <circle cx="44" cy="54" r="28" fill="#DCFCE7"/><text x="44" y="65" class="ico">🔌</text>
+    <text x="86" y="46" class="ct">Implementaciones intercambiables</text>
+    <text x="86" y="68" class="cx">DadoAleatorio o DadoCargado: el mismo</text>
+    <text x="86" y="86" class="cx">caso de uso, sin tocar al consumidor.</text>
+  </g>
+  <g transform="translate(940 700)">
+    <rect width="430" height="110" rx="14" fill="#fff" stroke="#99F6E4" stroke-width="2"/>
+    <circle cx="44" cy="54" r="28" fill="#FEF3C7"/><text x="44" y="65" class="ico">🏗️</text>
+    <text x="86" y="46" class="ct">Raíz de composición</text>
+    <text x="86" y="68" class="cx">Crea y conecta los objetos fuera del</text>
+    <text x="86" y="86" class="cx">consumidor; es la única que usa «new».</text>
+  </g>
+</svg>

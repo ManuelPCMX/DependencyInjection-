@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800">
+  <!-- Diagrama de secuencia UML del patrón Dependency Injection: duelo en modo tutorial -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .pn{font-size:14.5px;font-weight:700;fill:#fff;text-anchor:middle}
+      .pe{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .em{font-size:22px;text-anchor:middle}
+      .msg{font-family:Consolas,'Courier New',monospace;font-size:13.5px;fill:#1f2937;text-anchor:middle}
+      .ret{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#6B7280;text-anchor:middle;font-style:italic}
+      .num{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}
+      .nota{font-size:13px;fill:#78350F}
+      .marco{font-size:13px;font-weight:700;fill:#115E59}
+    </style>
+    <marker id="llamada" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#1f2937"/></marker>
+    <marker id="retorno" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#6B7280" stroke-width="2.2"/></marker>
+    <marker id="crear" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#1f2937" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".15"/></filter>
+  </defs>
+
+  <rect width="1240" height="800" fill="#F4FAF9"/>
+  <rect width="1240" height="84" fill="#0F766E"/>
+  <text x="36" y="44" class="h1">💉 Dependency Injection · Diagrama de secuencia</text>
+  <text x="38" y="70" class="h2">Flujo: la raíz de composición arma el combate del modo tutorial e inyecta el dado; luego se libra el duelo</text>
+
+  <!-- Líneas de vida -->
+  <g stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="6 6">
+    <line x1="110" y1="164" x2="110" y2="700"/>
+    <line x1="350" y1="164" x2="350" y2="700"/>
+    <line x1="610" y1="272" x2="610" y2="700"/>
+    <line x1="860" y1="352" x2="860" y2="700"/>
+    <line x1="1120" y1="164" x2="1120" y2="700"/>
+  </g>
+
+  <!-- Participantes -->
+  <g filter="url(#sombra)">
+    <rect x="20" y="100" width="180" height="64" rx="12" fill="#6B7280"/>
+    <rect x="250" y="100" width="200" height="64" rx="12" fill="#B45309"/>
+    <rect x="520" y="224" width="180" height="48" rx="12" fill="#0D9488"/>
+    <rect x="760" y="304" width="200" height="48" rx="12" fill="#0F766E"/>
+    <rect x="1030" y="100" width="180" height="64" rx="12" fill="#4B5563"/>
+  </g>
+  <text x="110" y="124" class="em">🧑</text><text x="110" y="152" class="pn">: DemostracionInyeccion</text>
+  <text x="350" y="122" class="pe">🏗️ inyector</text><text x="350" y="148" class="pn">: RaizDeComposicion</text>
+  <text x="610" y="242" class="pe">📜 implementa Dado</text><text x="610" y="262" class="pn">dado : DadoCargado</text>
+  <text x="860" y="322" class="pe">⚔️ consumidor</text><text x="860" y="342" class="pn">: ServicioDeCombate</text>
+  <text x="1120" y="122" class="pe">🛡️ entidad</text><text x="1120" y="148" class="pn">goblin : Combatiente</text>
+
+  <!-- Barras de activación -->
+  <g fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5">
+    <rect x="342" y="192" width="16" height="206"/>
+    <rect x="852" y="440" width="16" height="250"/>
+    <rect x="868" y="494" width="12" height="150"/>
+    <rect x="602" y="536" width="16" height="44"/>
+    <rect x="1112" y="606" width="16" height="24"/>
+  </g>
+
+  <!-- 1. crear el combate -->
+  <line x1="110" y1="196" x2="340" y2="196" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="134" cy="184" r="11" fill="#0F766E"/><text x="134" y="188" class="num">1</text>
+  <text x="250" y="186" class="msg">crearCombateModoTutorial()</text>
+
+  <!-- 2. create dado -->
+  <line x1="358" y1="248" x2="518" y2="248" stroke="#1f2937" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#crear)"/>
+  <circle cx="380" cy="236" r="11" fill="#0F766E"/><text x="380" y="240" class="num">2</text>
+  <text x="440" y="236" class="msg">«create»</text>
+  <text x="440" y="266" class="ret">(GUION_TUTORIAL)</text>
+
+  <!-- 3. create servicio inyectando el dado -->
+  <line x1="358" y1="328" x2="758" y2="328" stroke="#0F766E" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#crear)"/>
+  <circle cx="380" cy="316" r="11" fill="#0F766E"/><text x="380" y="320" class="num">3</text>
+  <text x="560" y="318" class="msg" style="fill:#115E59;font-weight:700">«create» ServicioDeCombate(dado) 💉</text>
+  <text x="560" y="348" class="ret" style="fill:#0F766E">inyección por constructor</text>
+
+  <!-- 4. retorno del servicio armado -->
+  <line x1="342" y1="392" x2="112" y2="392" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="318" cy="380" r="11" fill="#0F766E"/><text x="318" y="384" class="num">4</text>
+  <text x="220" y="382" class="ret">servicio</text>
+
+  <!-- 5. librar el duelo -->
+  <line x1="110" y1="444" x2="850" y2="444" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="134" cy="432" r="11" fill="#0F766E"/><text x="134" y="436" class="num">5</text>
+  <text x="480" y="434" class="msg">librarDuelo(sirArturo, goblin)</text>
+
+  <!-- Marco loop -->
+  <rect x="520" y="468" width="680" height="190" rx="4" fill="none" stroke="#0F766E" stroke-width="1.6"/>
+  <path d="M520 468 H700 V484 L688 496 H520 Z" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="530" y="487" class="marco">loop [hasta que uno caiga]</text>
+
+  <!-- 6. atacar (llamada a sí mismo) -->
+  <path d="M868 498 H930 V520 H882" fill="none" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="952" cy="508" r="11" fill="#0F766E"/><text x="952" y="512" class="num">6</text>
+  <text x="1060" y="512" class="msg">atacar(sirArturo, goblin)</text>
+
+  <!-- 7. lanzar el dado (a través de la interfaz) -->
+  <line x1="868" y1="540" x2="620" y2="540" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="846" cy="528" r="11" fill="#0F766E"/><text x="846" y="532" class="num">7</text>
+  <text x="740" y="530" class="msg">lanzar(20)</text>
+  <text x="740" y="556" class="ret" style="font-size:12px">vía la interfaz Dado</text>
+
+  <!-- 8. retorno de la tirada -->
+  <line x1="618" y1="576" x2="866" y2="576" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="642" cy="590" r="11" fill="#0F766E"/><text x="642" y="594" class="num">8</text>
+  <text x="740" y="596" class="ret">20 (¡crítico!)</text>
+
+  <!-- 9. aplicar el daño -->
+  <line x1="880" y1="612" x2="1110" y2="612" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="904" cy="600" r="11" fill="#0F766E"/><text x="904" y="604" class="num">9</text>
+  <text x="1010" y="602" class="msg">recibirDanio(16)</text>
+  <text x="1010" y="640" class="ret" style="font-size:12px">atacar() devuelve un ResultadoDeAtaque</text>
+
+  <!-- 10. retorno del duelo -->
+  <line x1="852" y1="684" x2="112" y2="684" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="828" cy="672" r="11" fill="#0F766E"/><text x="828" y="676" class="num">10</text>
+  <text x="470" y="674" class="ret">List&lt;ResultadoDeAtaque&gt;  (ganador: Sir Arturo)</text>
+
+  <!-- Nota -->
+  <path d="M40 716 H1180 L1196 732 V780 H40 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="56" y="740" class="nota">🔁 Modo normal: solo cambia el paso 2 — la raíz crea un <tspan font-weight="700">DadoAleatorio(7)</tspan> en lugar del DadoCargado.</text>
+  <text x="56" y="764" class="nota">Los pasos 5 a 10 son idénticos: <tspan font-weight="700">ServicioDeCombate</tspan> no sabe qué dado concreto recibió (solo conoce la interfaz <tspan font-weight="700">Dado</tspan>).</text>
+</svg>
