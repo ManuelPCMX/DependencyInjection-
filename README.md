@@ -371,7 +371,7 @@ validación humana: **[docs/flujo_agentico.md](docs/flujo_agentico.md)**.
 
 | # | Entregable | Dónde |
 |:-:|---|---|
-| 1 | URL del repositorio Git | `https://github.com/ManuelPCMX/DependencyInjection` *(pendiente de publicar)* |
+| 1 | URL del repositorio Git | [`https://github.com/ManuelPCMX/DependencyInjection-`](https://github.com/ManuelPCMX/DependencyInjection-) |
 | 2 | Código Java ejecutable, organizado en carpetas y en español | [`codigo-fuente/`](codigo-fuente/), [`pruebas/`](pruebas/), [`scripts/`](scripts/) |
 | 3 | README con problema, caso de uso, patrón, estructura, requisitos y ejecución | Este archivo |
 | 4 | `docs/flujo_agentico.md` | [docs/flujo_agentico.md](docs/flujo_agentico.md) |
